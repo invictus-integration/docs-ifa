@@ -255,9 +255,9 @@ Carefully consider the <a href="./?tags=scaling#bicep-template-parameters">Bicep
 | `enableVnetSupport`            | `False`         | Deploys Invictus into a VNET. |
 | `isAdDisabled`                 | `False`         | Boolean flag to activate Entra ID authentication in the Dashboard.                                                    |
 | `resourceGroupLocation`        | `West Europe`   | Azure location where you want the Invictus resources deployed.                                                        |
-| `sqlToMigrateServerName`       | `invictus-{$resourcePrefix}-sqlsvr` | The name of the SQL Server to migrate from. Only used when `performSqlDataMigration=1`.                     |
-| `sqlToMigrateDBName`           | `coditcip`      | The name of the SQL Database to migrate from. Only used when `performSqlDataMigration=1`.                   |
-| `sqlToMigrateUserName`         | `InvictusFrameworkAdmin` | The username of the SQL Database to migrate from. Only used when `performSqlDataMigration=1`.                 |
+| `sqlToMigrateServerName`       | `invictus-{$resourcePrefix}-sqlsvr` | The name of the SQL Server to migrate from. Used when `performSqlDataMigration=1`.                     |
+| `sqlToMigrateDBName`           | `coditcip`      | The name of the SQL Database to migrate from. Used when `performSqlDataMigration=1`.                   |
+| `sqlToMigrateUserName`         | `InvictusFrameworkAdmin` | The username of the SQL Database to migrate from. Used when `performSqlDataMigration=1`.                 |
 | `translateBicepOutput`         | `False`         | If set to `True`, translates the Bicep outputs  (`_` becomes `.`) before placing them in an Azure DevOps variable group. |
 | `validateOnly`                 | `False`         | If set to `True`, the Bicep deployment only validates the template and doesn't deploy any resources.                |     
 | `version`                      | `latest`        | Version of the published Invictus artifacts that the deployment should download and deploy on the client environment. |

@@ -104,6 +104,7 @@ The Dashboard can email local accounts a password reset link. This needs an emai
 
 <Breadcrumb items={[<><FontAwesomeIcon icon={faSlidersH} aria-label='Slider icon' /></>, `Settings`]} summary="From the Dashboard's main navigation, focus on your **slider icon** button, then select **Settings** from the pop-up menu" />
 
+{/* vale alex.Gendered = NO */}
 | Forgot password setting  | Description                                                                                                                                                      |
 | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | <TextInput label="Host" />                   | The host address of the email server. For example: `"smtp.gmail.com"` for Gmail. |
@@ -111,7 +112,8 @@ The Dashboard can email local accounts a password reset link. This needs an emai
 | <TextInput label="Email key vault key" />    | The Key Vault secret name for the sender email address (bundled with Invictus).         |
 | <TextInput label="Password key vault key" /> | The Key Vault secret name for the sender email password (bundled with Invictus).        |
 | <ToggleInput label="Enable SSL" />            | Enable SSL. Most email providers require it.                                                                             |
-  
+{/* vale alex.Gendered = YES */}
+
 </details>
 
 </TabItem>
@@ -121,5 +123,5 @@ The Dashboard can email local accounts a password reset link. This needs an emai
 
 <Breadcrumb items={[`Users`, <><i>a user</i>&nbsp;&nbsp;<FontAwesomeIcon icon={faLock} aria-label='Locked user' /></>]} summary="From the Dashboard's main navigation, focus on the **Users** tab, select a user, then focus on the locked-user icon to unlock them" />
 
-Too many failed sign-in attempts lock an account out. A system admin can unlock them again with the **<FontAwesomeIcon icon={faLock} aria-label='Unlock' /> button**.
+Three failed sign-in attempts lock an account out. A system admin can unlock them again with the **<FontAwesomeIcon icon={faLock} aria-label='Unlock' /> button**.
 </DetailsReact>
