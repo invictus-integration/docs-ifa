@@ -23,7 +23,7 @@ import GroupCleanupScriptContent from './_groups-cleanup-script-content.mdx';
     - **Move to OpenTelemetry:** the Dashboard and Framework components use OpenTelemetry for tracing. A collector gateway samples and exports telemetry to Azure Monitor. A new [`logging`](../dashboard/installation/index.mdx?tags=open-telemetry&q=logging#bicep-template-parameters) section in the Bicep `dashboard.applicationGateway` parameter controls frontend logging. Fill this section if you used this parameter before in the parameter file. 
   </TechChanges>
   <Fixes>
-    - **Use company branding in VNET:** the Dashboard correctly accesses backend storage to use company branding images in virtual network (VNET) deployments.
+    - **Use company branding in VNET:** the Dashboard accesses backend storage to use company branding images in virtual network (VNET) deployments.
     - **Control [PubSub](../framework/pubsubV2.mdx) message deferral:** new Bicep parameters help control the batch size of deferred messages in the PubSub component's cleanup.
     - **[XSD Validator](../framework/xsd-validator.mdx) XSLT output encoding:** the XSLT output defaults to UTF-8 and adheres to the specified XSLT output encoding.
       - **[Transco](../framework/transcoV2.mdx) Only create destination node upon available SQL result:** the Transco component supports the `skipDestinationNodeCreationWhenEmpty` option to avoid creating empty destination nodes when the SQL query result is empty.
@@ -102,7 +102,7 @@ import GroupCleanupScriptContent from './_groups-cleanup-script-content.mdx';
     - **[PubSub](../framework/pubsubV2.mdx) sets wrong workflow run ID:** the PubSub now writes the correct value to the `x-ms-workflow-run-id` header on outgoing messages.
     - **Azure Container Registry unreachable:** the install now waits for the private endpoint to be ready. It no longer creates the Azure Container Registry before the endpoint is ready.
     - **[SequenceController](../framework/sequencecontroller.mdx) fixes:** the `SequenceController` has two bug fixes:
-      - a scaling issue that caused many timeout errors for `WaitForExecution`.
+      - a scaling issue that caused timeout errors for `WaitForExecution`.
       - a new `retentionDays` flag stops the part from keeping state for too long.
     - **Cursor jumps when editing flow name:** the cursor no longer jumps to the end when you edit a flow name. It now stays where you left it.
     - **Access tokens written to logs:** the Dashboard no longer writes OAuth access tokens to the HTTP trace logs. This was a data exposure risk.
@@ -111,7 +111,7 @@ import GroupCleanupScriptContent from './_groups-cleanup-script-content.mdx';
 
 <ReleaseVersion version="6.1" date="January 2026">
   <Features>
-    - **[Transco](../framework/transcoV2.mdx) supports `strip-space`:** `Transco` now supports the `strip-space` XSLT directive. It removes whitespace-only text nodes from the XML input before transformation.
+    - **[Transco](../framework/transcoV2.mdx) supports `strip-space`:** `Transco` now supports the `strip-space` XSLT directive. It removes blank text nodes from the XML input before transformation.
   </Features>
   <TechChanges>
     - **Bicep uses Azure Key Vault output URL:** Bicep templates now use the vault's own output URL instead of constructing a fixed value. This prevents mismatches in non-standard vault configurations.
@@ -122,9 +122,9 @@ import GroupCleanupScriptContent from './_groups-cleanup-script-content.mdx';
     - **Expanded rows bleed across pages:** the Dashboard no longer restores expanded flow rows when navigating to a new page. Each page starts with all rows collapsed.
     - **Logic App run error not shown:** the Logic App detail page now always shows the error message for a failed run, even when the error originates from a child workflow.
     - **Missing Container App scaling rules:** all Container App scaling rules are now defined in Bicep and are individually configurable per component.
-    - **Sign-in fails for users in large Entra ID groups:** users who belong to many Entra ID groups can now sign in. The issue occurred when the groups claim in the JWT exceeded the token size limit.
+    - **Sign-in fails for users in large Entra ID groups:** users who belong to a large number of Entra ID groups can now sign in. The issue occurred when the groups claim in the JWT exceeded the token size limit.
     - **[RegexTranslator](../framework/regextranslation.mdx) supports managed identity:** the `RegexTranslator` component now authenticates using managed identity. Connection string authentication is no longer required.
-    - **[PubSub](../framework/pubsubV2.mdx) messages get stuck in queue:** the PubSub Service Bus consumer now acknowledges messages correctly. Messages no longer remain locked and unprocessed in the queue.
+    - **[PubSub](../framework/pubsubV2.mdx) messages get stuck in queue:** the PubSub Service Bus consumer now acknowledges messages in a correct manner. Messages no longer remain locked and unprocessed in the queue.
   </Fixes>
 </ReleaseVersion>
 
@@ -132,7 +132,7 @@ import GroupCleanupScriptContent from './_groups-cleanup-script-content.mdx';
   <Features>
     - **Audit log tracks group and flow changes:** the audit page now records group sync, and folder and flow add/remove events.
     - **Workflow column shows Logic Apps Standard site name:** the Workflow name column now includes the site name for Logic Apps Standard. This lets you tell flows apart when sites share the same workflow name.
-    - **[Transco](../framework/transcoV2.mdx) returns a single column value:** `Transco` can now return a value from a single column, even when the query returns many rows. Set `columnName` in the Transco config to enable this. It's off by default.
+    - **[Transco](../framework/transcoV2.mdx) returns a single column value:** `Transco` can now return a value from a single column, even when the query returns more than one row. Set `columnName` in the Transco config to enable this. It's off by default.
     - **Managed identity for all Framework components:** all Framework components now authenticate using managed identity. See the [`identityProviderApplicationId`](../framework/installation/index.mdx?q=identityProviderApplicationId) Bicep parameter for setup details.
   </Features>
   <TechChanges>
