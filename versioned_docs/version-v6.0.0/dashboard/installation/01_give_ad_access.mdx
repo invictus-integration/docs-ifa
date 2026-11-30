@@ -95,7 +95,7 @@ The Dashboard uses the groups in your Microsoft Entra ID to verify whether users
 * [Add Microsoft Entra ID group](https://learn.microsoft.com/en-us/entra/fundamentals/how-to-manage-groups)
 * [Add Microsoft Entra ID user](https://learn.microsoft.com/en-us/entra/fundamentals/how-to-create-delete-users)
 
-The Dashboard only syncs groups of active users (Entra ID users that already have signed in into the Dashboard).
+The Dashboard syncs groups of active users (Entra ID users that already have signed in into the Dashboard).
 
 :::tip[Syncing with a large number of groups]
 A group sync on a large number of Entra ID groups might break the Dashboard sign-in process. The sign-in token has a size limit. Prevent this by removing your unrelated groups in the `Groups` MongoDB collection with the query: `db.Groups.deleteMany({GroupId: {$nin: ["groupIdToKeep"]}})`. This reduces again the number of groups and the token size.
@@ -103,10 +103,10 @@ A group sync on a large number of Entra ID groups might break the Dashboard sign
 Do this after each large group sync.
 :::
 
-## Enable only required groups
+## Enable required groups
 <Breadcrumb items={[`Groups`, <em>your group</em>, <FontAwesomeIcon icon={faCirclePause} aria-label='pause' />]} summary="From the Dashboard's main navigation, focus on the **Groups** tab, select your desired group from the list, then focus on the pause icon to disable it" />
 
-For security reasons, only enable the groups that you want to use for [flow permissions](../flows/01_add.mdx#flow-permissions). 'Enabled' is the default state. Deactivate groups by selecting the <FontAwesomeIcon icon={faCirclePause} aria-label='pause' /> icon next to the group name.
+For security reasons, enable solely the groups that you want to use for [flow permissions](../flows/01_add.mdx#flow-permissions). 'Enabled' is the default state. Deactivate groups by selecting the <FontAwesomeIcon icon={faCirclePause} aria-label='pause' /> icon next to the group name.
 
 </TabItem>
 </Tabs>
