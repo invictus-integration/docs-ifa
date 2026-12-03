@@ -20,10 +20,10 @@ The Invictus product uses [OpenTelemetry](https://opentelemetry.io/) for observa
 ## OpenTelemetry Collector sidecar
 An [OpenTelemetry Collector sidecar](https://opentelemetry.io/docs/collector/) runs in an Azure Container App alongside your Invictus installation. Collecting telemetry data and exporting it to Azure Monitor. The Collector reads its configuration from the `OTelCollector-Config.yml` file. Stored in the `inv-${resourcePrefix}-otel-collector` Azure File Share by default.
 
-The default configuration works out of the box, but it includes placeholder values worth reviewing. They live in the `bounded-sampling` policy, part of `tail_sampling` in the `traces` pipeline. This policy limits how many trace spans get sent to Azure Monitor. It prioritizes errors and slow requests over successful ones.
+The default configuration works out of the box, but it includes placeholder values worth reviewing. They live in the `bounded-sampling` policy, part of `tail_sampling` in the `traces` pipeline. This policy limits the amount of trace spans get sent to Azure Monitor. It prioritizes errors and slow requests over successful ones.
 
 <Walkthrough label="Highlighted Collector options with placeholder values">
-<Collapsible number={<FontAwesomeIcon icon={faGaugeHigh} />} title="How many spans to send per second">
+<Collapsible number={<FontAwesomeIcon icon={faGaugeHigh} />} title="How much spans to send per second">
 
 `max_total_spans_per_second` sets the total cap:
 
@@ -31,7 +31,9 @@ The default configuration works out of the box, but it includes placeholder valu
 max_total_spans_per_second: 100
 ```
 
+{/* vale alex.ProfanityUnlikely = NO */}
 Raise it if you're missing traces during busy periods. Lower it to reduce Azure Monitor costs.
+{/* vale alex.ProfanityUnlikely = YES */}
 </Collapsible>
 
 <Collapsible number={<FontAwesomeIcon icon={faFire} />} title="Which error codes count as 'errors'">
@@ -44,10 +46,10 @@ numeric_attribute: {
   max_value: 599 }
 ```
 
-You can tighten the scope to only 5xx by changing `min_value` to `500`. This reduces the number of sampled traces, but also reduces the number of available traces to debug 4xx errors.
+You can tighten the scope to the 5xx range by changing `min_value` to `500`. This reduces the number of sampled traces, but also reduces the number of available traces to debug 4xx errors.
 </Collapsible>
 
-<Collapsible number={<FontAwesomeIcon icon={faCheck} />} title="How many successful traces to keep">
+<Collapsible number={<FontAwesomeIcon icon={faCheck} />} title="How much successful traces to keep">
 The `five-percent-sampling` sub-policy sets the sampling rate for successful (non-error) traces:
 
 ```yaml title="OTelCollector-Config.yml"
