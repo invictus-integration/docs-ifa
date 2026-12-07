@@ -2715,17 +2715,6 @@
       "version": "v6.0.0",
       "user_type": "technical",
       "anchor": "?q=vnetDeployment#bicep-template-parameters"
-    },
-    {
-      "id": "data-dashboard-v6-bicep-parameters-json-licensing",
-      "title": "licensing",
-      "content": "The licensing communication settings to activate add-ons within the dashboard.",
-      "filepath": "dashboard/installation/index.mdx",
-      "category": "dashboard",
-      "sidebar_label": "Bicep parameter",
-      "version": "v6.0.0",
-      "user_type": "technical",
-      "anchor": "?q=licensing#bicep-template-parameters"
     }
   ]
 }
