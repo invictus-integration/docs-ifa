@@ -1639,12 +1639,33 @@
             "default": "error"
           }
         ]
+      },
+      {
+        "name": "logicAppDesigner",
+        "type": "object",
+        "description": "The options to configure the Azure Portal designer URL prefixes used by workflow event links.",
+        "newSince": "v6.5.1",
+        "properties": [
+          {
+            "name": "consumptionUrl",
+            "type": "string",
+            "description": "The URL prefix for the Azure Portal designer in the consumption plan.",
+            "default": "https://portal.azure.com/#view/Microsoft_Azure_EMA/DesignerEditorConsumptionV2.ReactView/id"
+          },
+          {
+            "name": "standardUrl",
+            "type": "string",
+            "description": "The URL prefix for the Azure Portal designer in the standard plan.",
+            "default": "https://portal.azure.com/#blade/Microsoft_Azure_EMA/DesignerEditorV2.ReactView/id/"
+          }
+        ]
       }
     ],
     "tags": [
       "web",
       "networking",
-      "open-telemetry"
+      "open-telemetry",
+      "import:la"
     ]
   },
   {
