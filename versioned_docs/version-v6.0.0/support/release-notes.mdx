@@ -17,6 +17,9 @@ import GroupCleanupScriptContent from './_groups-cleanup-script-content.mdx';
 
 <ReleaseVersion version="6.6" date="TODO">
 
+  <Fixes>
+    * [**PubSub**](../framework/pubsubV2.mdx) receives deferred messages one at a time instead of in batches. This change in behavior circumvents potential issues where a single missing message in the batch blocks the processing of other messages.
+  </Fixes>
 </ReleaseVersion>
 
 <ReleaseVersion version="6.5" date="October 2026">
