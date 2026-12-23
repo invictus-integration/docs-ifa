@@ -132,15 +132,15 @@ Invictus is fully supported to import flows from Azure Logic Apps. It allows to 
     You need to set some role assignments for this feature to function. Please see [Access Control Rights](../../installation/03_give_la_access.md) for more info.
     </Admonition>
 
-    The message content view allows the user to track the outputs and inputs of an action. The links are the friendly names set in the tracked properties of the "tracked" action. The links will point to their respectively input/output content. These are visible per Azure Logic App in the workflow events table. 
+    The message content view allows the user to track the outputs and inputs of an action. The links are the display names set in the tracked properties of the "tracked" action. The links will point to their respectively input/output content. These are visible per Azure Logic App in the workflow events table. 
 
     To track the input/output of an action in an Azure Logic App the below tracked properties have to be set in an action.
 
     | Property Name                             | Sample Value       | Description                                                                                                                                  |
     | ----------------------------------------- | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
-    | `x-iv-messagecontent-input-name`          | `ActionInput`      | This is the friendly name displayed in the ClickThrough/ExecutionTree, the value can be anything you like. The value has to be a single word |
+    | `x-iv-messagecontent-input-name`          | `ActionInput`      | This is the display name displayed in the ClickThrough/ExecutionTree, the value can be anything you like. The value has to be a single word |
     | `x-iv-messagecontent-input-content-type`  | `application/json` | This should have the same media type as the data type when opening the input link for an action                                            |
-    | `x-iv-messagecontent-output-name`         | `ActionOutput`     | This is the friendly name displayed in the ClickThrough/ExecutionTree, the value can be anything you like. The value has to be a single word |
+    | `x-iv-messagecontent-output-name`         | `ActionOutput`     | This is the display name displayed in the ClickThrough/ExecutionTree, the value can be anything you like. The value has to be a single word |
     | `x-iv-messagecontent-output-content-type` | `application/json` | This should have the same media type as the data type when opening the input link for an action                                            |
 
     :::warning[Important]
@@ -171,7 +171,7 @@ The resubmit behavior always triggers an "Azure Resubmit" for the first Azure Lo
 
 ![resubmit](/images/dashboard/FlowHandler/fh-resubmit1.jpg)
 
-Take the preceding image as an example. If the user resubmit this flow via the Dashboard, "LogicAppChain-A" resubmits on Azure. The below image is the outcome after "LogicAppChain-A" is re-executed through the resubmit.
+Take the preceding image as an example. If the user resubmit this flow via the Dashboard, "LogicAppChain-A" resubmits on Azure. The following image is the outcome after "LogicAppChain-A" is re-executed through the resubmit.
 
 ![resubmit](/images/dashboard/FlowHandler/fh-resubmit2.jpg)
 
@@ -194,7 +194,7 @@ When a user sets a message to 'ignore', the row indicates this with an <FontAwes
 </TabItem>
 <TabItem value="custom" label="Custom">
 
-You can resume/resubmit flows via a custom interaction HTTP endpoint instead of the default Azure management URL. This resumes/resubmits the Azure Logic App workflow mapped to the flow (via **DSAV** and **Workflow name** properties).
+You can resume/resubmit flows via an custom interaction HTTP endpoint instead of the default Azure management URL. This resumes/resubmits the Azure Logic App workflow mapped to the flow (via **DSAV** and **Workflow name** properties).
 
 **Configure flow for custom resume/resubmit**
 
@@ -208,7 +208,7 @@ You may need to use custom HTTP headers when making the custom resubmit/resume r
 * Open the flow operations of the message you want to resubmit.
 * Select the <Button icon={faArrowRotateLeft} label="Resubmit" /> or <Button icon={faCirclePlay} label="Resume" /> item in the list to trigger the custom resubmit/resume URL.
 
-The Dashboard sends a HTTP `POST` request to the <TextInput label="Custom resubmit URL" /> or <TextInput label="Custom resume URL" /> you configured, with a body containing information about the workflow run.
+The Dashboard sends an HTTP `POST` request to the <TextInput label="Custom resubmit URL" /> or <TextInput label="Custom resume URL" /> you configured, with a body containing information about the workflow run.
 
 <details>
 <summary>**Full JSON request body example**</summary>

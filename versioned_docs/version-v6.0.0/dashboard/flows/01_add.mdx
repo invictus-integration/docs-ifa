@@ -93,7 +93,7 @@ The Dashboard requires [role assignments](../installation/03_give_la_access.md) 
     </tr>
     <tr>
       <td><strong>Trigger</strong></td>
-      <td>The <NumberInput label="Threshold" /> and <DropDownInput label="Threshold Operator" /> set when the alert fires.</td>
+      <td>The <NumberInput label="Threshold" /> and <DropDownInput label="Threshold Operator" /> set when the alert raises.</td>
     </tr>
     <tr>
       <td><strong>Throttling</strong></td>
@@ -107,7 +107,7 @@ The Dashboard requires [role assignments](../installation/03_give_la_access.md) 
             Monitors flow activity via Azure logs. (Custom events named: <code>InvictusImportJobFlowActivityAlert</code>.)
             Invictus logs one event per active flow per hour.
             
-            If an alert runs every 60 minutes and finds no logs (threshold &lt; 0), the flow is inactive. It then fires an alert.
+            If an alert runs every 60 minutes and finds no logs (threshold &lt; 0), the flow is inactive. It then raises an alert.
             
             :::tip[logging frequency]
             Logging happens per flow, not per message. It can exceed one entry per hour due to scaling.
@@ -118,7 +118,7 @@ The Dashboard requires [role assignments](../installation/03_give_la_access.md) 
             Monitors flow errors via Azure logs. (Custom events named: <code>InvictusImportJobFlowErrorAlert</code>.)
             Invictus logs one entry per flow that has an error.
             
-            If an alert runs every 10 minutes and finds logs (threshold &gt; 0), the flow has failed. It then fires an alert.
+            If an alert runs every 10 minutes and finds logs (threshold &gt; 0), the flow has failed. It then raises an alert.
           </TabItem>
           <TabItem value="azure-result-count" label={<><DropDownInput label="Azure Result Count" /></>}>
             Uses custom Azure alert syntax. See the <a href="https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-overview">Microsoft docs</a> for details.
@@ -128,7 +128,7 @@ The Dashboard requires [role assignments](../installation/03_give_la_access.md) 
     </tr>
     <tr>
       <td><strong>Recipients</strong></td>
-      <td>Add an email <AddInput label="Recipient" />. They get a mail with a <TextInput label="Subject" /> each time an alert fires.</td>
+      <td>Add an email <AddInput label="Recipient" />. They get a mail with a <TextInput label="Subject" /> each time an alert raises.</td>
     </tr>
   </tbody>
 </table>
