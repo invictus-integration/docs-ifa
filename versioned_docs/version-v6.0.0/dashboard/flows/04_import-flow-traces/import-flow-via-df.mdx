@@ -12,7 +12,7 @@ import ComponentHeader from '@site/src/components/ComponentHeader';
   name="Data Factory import job"
   tagline="Import flow traces from Azure Data Factory pipelines" />
 
-For the Invictus Dashboard to know if messages went through your Azure Data Factory pipelines correctly or not, you need to configure diagnostic settings on all pipelines you want to include. These settings should stream their diagnostic traces to the Invictus Event Hubs resource:
+For the Invictus Dashboard to know if messages went through your Azure Data Factory pipelines, you need to configure diagnostic settings on all pipelines you want to include. These settings should stream their diagnostic traces to the Invictus Event Hubs resource:
 
 * `EventHubsNamespace`: `invictus-{env}-we-sft-evnm`
 * `EventHubsName`: `invictus-{env}-we-sft-df-evhb`

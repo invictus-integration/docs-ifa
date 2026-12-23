@@ -27,7 +27,7 @@ export function AddIcon() {
 If a failed install or clean-up deleted resources from the target resource group before this deployment, Azure can leave orphaned role assignments behind. These block the Bicep deployment with a *"role assignment already exists"* error. Remove orphaned role assignments on the target resource group **before** you start.
 :::
 
-* <RemoveIcon /> Remove existing role assignments to Azure Functions. The Bicep deployments now assigns these (normally only *Monitoring Contributor* on the Flow Handler).
+* <RemoveIcon /> Remove existing role assignments to Azure Functions. The Bicep deployments now assigns these (*Monitoring Contributor* on the Flow Handler).
 
 ## Deploying new version
 * <EditIcon /> Update to `-StorageContainerName dashboard-v2` in the `Invictus-GetSources.ps1` script.
@@ -228,7 +228,7 @@ The `/api/Subscribe` endpoint now requires a **POST** instead of a **GET** reque
 <details id="migrate-transco">
 <summary><h4 style={{ margin:0 }}>Migrate Transco to v5</h4></summary>
 
-The following things change:
+The following change:
 * Authentication,
 * Endpoints,
 * Metadata links.
@@ -266,7 +266,7 @@ Use the [migration tool from Codit's Integration Practice](https://github.com/Co
 <details id="migrate-matrix">
 <summary><h4 style={{ margin:0 }}>Migrate Matrix to Transco v5</h4></summary>
 
-The new Transco now includes the Matrix capabilities. Only authentication and endpoints require changing.
+The new Transco now includes the Matrix capabilities. Authentication and endpoints require changing.
 
 ```diff
 "Extract_Message_Context": {

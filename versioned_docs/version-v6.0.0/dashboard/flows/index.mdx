@@ -18,7 +18,7 @@ import Admonition from '@theme/Admonition';
   tagline="Integration monitoring & management" />
 
 The Dashboard home page shows the status of all your [flows](../../support/help-center-business.mdx?q=flow).
-Each flow shows how many messages are in each state:
+Each flow shows the amount of messages that are in each state:
 * <FontAwesomeIcon icon={faCircle} color="#00a2ff" aria-hidden='true' /> **Active:** messages the flow is working on now.
 * <FontAwesomeIcon icon={faCircle} color="#059669" aria-hidden='true' /> **Completed:** messages the flow has done with no errors.
 * <FontAwesomeIcon icon={faCircle} color="#f43f5e" aria-hidden='true' /> **Error:** messages the flow has paused, held, or stopped.
@@ -33,8 +33,8 @@ Selecting a status opens the [search page](./02_search.mdx) for that status.
 ## Taking action on messages
 When a message needs attention you can act on it directly from the Dashboard. The available actions depend on how the flow type.
 
-* <FontAwesomeIcon icon={faArrowRotateLeft} aria-hidden='true' /> **Resubmit**: start the message again from the beginning, as if it just came in. Use this for a fresh attempt, even on a message that already completed.
-* <FontAwesomeIcon icon={faCirclePlay} aria-hidden='true' /> **Resume**: pick up only where the message got stuck, without repeating the steps that already worked. Only available for messages in <FontAwesomeIcon icon={faCircle} color="#f43f5e" aria-hidden='true' /> **Error** status, often the fastest way to retry.
+* <FontAwesomeIcon icon={faArrowRotateLeft} aria-hidden='true' /> **Resubmit**: start the message again from the beginning. Use this for a fresh attempt, even on a message that already completed.
+* <FontAwesomeIcon icon={faCirclePlay} aria-hidden='true' /> **Resume**: pick up where the message got stuck, without repeating the steps that already worked. Available for messages in <FontAwesomeIcon icon={faCircle} color="#f43f5e" aria-hidden='true' /> **Error** status, often the fastest way to retry.
 * <FontAwesomeIcon icon={faEyeSlash} aria-hidden='true' /> **Ignore**: mark the message as handled without re-running anything. Useful when you expected an error or you solved the problem another way.
 
 :::info[Not seeing these actions on a message?]
@@ -68,5 +68,5 @@ You can construct a flow detail URL that redirects users to the details page of 
 
 <FontAwesomeIcon icon={faLink} aria-hidden='true' /> `https://<your-dashboard-url>/flowpath/Invoices/Customer/Inbound`
 
-Make sure that both the folder and the flow's name is unique horizontally so that the breadcrumb only points to a single flow.
+Make sure that both the folder and the flow's name is unique horizontally so that the breadcrumb points to a single flow.
 :::
