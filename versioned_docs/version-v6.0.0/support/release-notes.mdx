@@ -20,7 +20,7 @@ import GroupCleanupScriptContent from './_groups-cleanup-script-content.mdx';
     - **Manual Entra ID group management:** system admins manually add Microsoft Entra ID groups to the Dashboard instead of relying on automatic synchronization. If you upgrade from a version before v6.5, you might have leftover inactive groups in your backend storage. Remove them with the included cleanup script: <GroupCleanupScriptContent />
   </Features>
   <TechChanges>
-    - **Move to OpenTelemetry:** the Dashboard and Framework components use OpenTelemetry for tracing. A collector gateway samples and exports telemetry to Azure Monitor. A new [`logging`](../dashboard/installation/index.mdx?tags=open-telemetry&q=logging#bicep-template-parameters) section in the Bicep `dashboard.applicationGateway` parameter controls frontend logging. Fill this section if you used this parameter before in the parameter file. 
+    - **Move to OpenTelemetry:** the Dashboard and Framework components use OpenTelemetry for tracing. A collector gateway samples and exports telemetry to Azure Monitor. A new [`logging`](../dashboard/installation/index.mdx?tags=open-telemetry&q=logging#bicep-template-parameters) section in the Bicep `dashboard.applicationGateway` parameter controls front end logging. Fill this section if you used this parameter before in the parameter file. 
   </TechChanges>
   <Fixes>
     - **Use company branding in VNET:** the Dashboard accesses backend storage to use company branding images in virtual network (VNET) deployments.
@@ -108,7 +108,7 @@ import GroupCleanupScriptContent from './_groups-cleanup-script-content.mdx';
 
 <ReleaseVersion version="6.2" date="February 2026">
   <Features>
-    - **Dashboard shows 'Cancelled' Logic App runs:** the Dashboard now shows cancelled Logic App runs as 'Cancelled' instead of 'Succeeded'. This makes them quick to identify.
+    - **Dashboard shows 'Canceled' Logic App runs:** the Dashboard now shows canceled Logic App runs as 'Canceled' instead of 'Succeeded'. This makes them quick to identify.
     - **Azure Function App traces in Dashboard:** the Dashboard now shows Azure Function App runs alongside Logic App traces. Startup and custom logs appear in a shared tree view. A new icon distinguishes Function App runs.
     - **Faster and clearer property filters:** the filters on the search page load faster and have a clearer layout.
     - **Toggle for resubmit and resume buttons:** you can toggle the resubmit and resume buttons in the advanced settings pane. They're off by default.
