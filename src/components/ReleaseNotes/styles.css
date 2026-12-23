@@ -66,6 +66,19 @@ html[data-theme='dark'] .rn-admonition-fix {
   color: var(--ifm-color-secondary-light);
 }
 
+/* Patch admonition */
+.rn-admonition-patch {
+  color: var(--ifm-color-gray-900);
+  background-color: var(--ifm-background-color);
+  border-color: var(--ifm-color-warning);
+  --ifm-link-color: var(--inv-link-color);
+  --ifm-link-hover-color: var(--inv-link-hover-color);
+}
+
+html[data-theme='dark'] .rn-admonition-patch {
+  color: var(--ifm-color-secondary-light);
+}
+
 /* Patch version subtitle: groups fix-release entries within a section */
 .rn-patch-version {
   margin-top: 1rem;
@@ -136,6 +149,7 @@ html[data-theme='dark'] .rn-version-collapsible:hover {
    transitions. `!important` is required to beat the inline `transition`
    styles set on the chevron icons and dropdown trigger. */
 @media (prefers-reduced-motion: reduce) {
+
   .rn-animated-chevron,
   .rn-version-block--collapsed,
   .rn-version-collapsible {

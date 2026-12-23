@@ -6,7 +6,7 @@ pagination_prev: null
 pagination_next: null
 ---
 
-import { ReleaseNotes, ReleaseVersion, Features, TechChanges, Fixes, PatchVersion } from '@site/src/components/ReleaseNotes';
+import { ReleaseNotes, ReleaseVersion, Features, TechChanges, Fixes, Patches, PatchVersion } from '@site/src/components/ReleaseNotes';
 import GroupCleanupScriptContent from './_groups-cleanup-script-content.mdx';
 
 {/* vale Google.WordList = NO */}
@@ -25,10 +25,17 @@ import GroupCleanupScriptContent from './_groups-cleanup-script-content.mdx';
   <Fixes>
     - **Use company branding in VNET:** the Dashboard accesses backend storage to use company branding images in virtual network (VNET) deployments.
     - **Control [PubSub](../framework/pubsubV2.mdx) message deferral:** new Bicep parameters help control the batch size of deferred messages in the PubSub component's cleanup.
-    - **[XSD Validator](../framework/xsd-validator.mdx) XSLT output encoding:** the XSLT output defaults to UTF-8 and adheres to the specified XSLT output encoding.
-      - **[Transco](../framework/transcoV2.mdx) conditional create destination node upon available SQL result:** the Transco component supports the `skipDestinationNodeCreationWhenEmpty` option to avoid creating empty destination nodes when the SQL query result is empty.
-    - **Logic App designer URLs:** the Dashboard supports configuring the Azure Portal designer URL prefixes for both consumption and standard plans through the `dashboard.logicAppDesigner` Bicep parameter.
   </Fixes>
+  <Patches>
+    <PatchVersion version="6.5.1">
+      - **Logic App designer URLs:** the Dashboard supports configuring the Azure Portal designer URL prefixes for both consumption and standard plans through the `dashboard.logicAppDesigner` Bicep parameter.
+      - **[Transco](../framework/transcoV2.mdx) conditional create destination node upon available SQL result:** the Transco component supports the `skipDestinationNodeCreationWhenEmpty` option to avoid creating empty destination nodes when the SQL query result is empty.
+      - **[XSD Validator](../framework/xsd-validator.mdx) XSLT output encoding:** the XSLT output defaults to UTF-8 and adheres to the specified XSLT output encoding.
+    </PatchVersion>
+    <PatchVersion version="6.5.2">
+      - **Flow canceled state:** canceled workflow runs don't hide failed runs in the Dashboard when both contributing to the same flow.
+    </PatchVersion>
+  </Patches>
 </ReleaseVersion>
 
 <ReleaseVersion version="6.4" date="September 2026">
@@ -49,10 +56,12 @@ import GroupCleanupScriptContent from './_groups-cleanup-script-content.mdx';
     - **[Time Sequencer](../framework/timesequencer.mdx) and [Sequence Controller](../framework/sequencecontroller.mdx):**
       - Components shared a default task hub name, causing conflicts when run together. Each now uses its own task hub.
       - Components incorrectly interacted with the storage account using managed identity authentication.
+  </Fixes>
+  <Patches>
     <PatchVersion version="6.4.1">
       - **Dashboard: Entra ID system admins losing access to Users, Groups, and Audits.** System admins with a Microsoft Entra ID account couldn't see Users, Groups, and Audits menu options.
     </PatchVersion>
-  </Fixes>
+  </Patches>
 </ReleaseVersion>
 
 {/* vale Google.WordListCase = NO */}
@@ -77,21 +86,23 @@ import GroupCleanupScriptContent from './_groups-cleanup-script-content.mdx';
     - **Basic search ignores properties:** the basic search now returns results from message properties again.
     - **Wrong tooltip for Function App messages:** the tooltip for Azure Function messages incorrectly read 'Logic Apps'. It now reads 'Function Apps'.
     - **Default 30 MB request size limit:** to match the Logic Apps 100 MB message size limit, all the Framework components now accept request body sizes up to 100 MB. The default limit of 30 MB was too low for some scenarios.
+  </Fixes>
+  <Patches>
     <PatchVersion version="6.3.1">
-      - **Fixed default object ID:** corrected the default object ID of the Azure DevOps user installing Invictus.
+      - **Default object ID:** use the default object ID of the Azure DevOps user when installing Invictus.
     </PatchVersion>
     <PatchVersion version="6.3.2">
-      - **Tables missing on install:** the install again creates all required Azure Storage tables. Regression introduced in v6.2.
-      - **Correct flow ignored status in filter:** the Dashboard showed messages with an ignored status alongside other status.
-      - **Flows load fail intermittently:** a race condition caused flows to fail on the first load. They now load reliably on the first attempt.
+      - **Azure Tables on install:** creates all required Azure Storage tables during new installs. Regression introduced in v6.2.
+      - **Flow ignored status in filter:** the Dashboard stops showing messages with an ignored status alongside other statuses.
+      - **Flows load reliably:** race conditions stop affecting the initial load of flows.
     </PatchVersion>
     <PatchVersion version="6.3.3">
-      - **Correct folder audit:** the Dashboard didn't took recursive folders into account when auditing flow operations.
+      - **Folder audits:** the Dashboard takes recursive folders into account when auditing flow operations.
     </PatchVersion>
     <PatchVersion version="6.3.4">
-      - **Correct Bicep output:** the Key Vault name was incorrect set in the Bicep output, resulting in a mismatch during the SQL data migration. 
+      - **Bicep output:** set Key Vault name in the Bicep output, to stop mismatch during the SQL data migration. 
     </PatchVersion>
-  </Fixes>
+  </Patches>
 </ReleaseVersion>
 {/* vale Google.WordListCase = YES */}
 
@@ -117,29 +128,31 @@ import GroupCleanupScriptContent from './_groups-cleanup-script-content.mdx';
       - a new `retentionDays` flag stops the part from keeping state for too long.
     - **Cursor jumps when editing flow name:** the cursor no longer jumps to the end when you edit a flow name. It now stays where you left it.
     - **Access tokens written to logs:** the Dashboard no longer writes OAuth access tokens to the HTTP trace logs. This was a data exposure risk.
-     <PatchVersion version="6.2.1">
+  </Fixes>
+  <Patches>
+    <PatchVersion version="6.2.1">
       - **[Accident breaking] VNET renames:** these Bicep parameters have new names. This breaks installs by accident. Update your deploy file to use the new names:
-        - `containerAppEnvironmentSubnetName` → `delegatedContainerAppEnvironmentSubnetName`
-        - `disableStorageAccountPublicNetworkAccess` → `enableStorageAccountPublicNetworkAccess`
-        - `vnetResourceGroupName` → `virtualNetworkResourceGroupName`
+      - `containerAppEnvironmentSubnetName` → `delegatedContainerAppEnvironmentSubnetName`
+      - `disableStorageAccountPublicNetworkAccess` → `enableStorageAccountPublicNetworkAccess`
+      - `vnetResourceGroupName` → `virtualNetworkResourceGroupName`
     </PatchVersion>
     <PatchVersion version="6.2.2">
-      - **[Accident breaking] default storage account public access:** correct back to `false` default value for the `disableStorageAccountPublicNetworkAccess` Bicep parameter in template file.
+      - **[Accident breaking] default storage account public access:** set back to `false` default value for the `disableStorageAccountPublicNetworkAccess` Bicep parameter in template file.
     </PatchVersion>
     <PatchVersion version="6.2.3">
-      - **[Accident breaking] default storage account public access:** correct back to `false` default value for the `disableStorageAccountPublicNetworkAccess` Bicep parameter in parameters file.
+      - **[Accident breaking] default storage account public access:** set back to `false` default value for the `disableStorageAccountPublicNetworkAccess` Bicep parameter in parameters file.
     </PatchVersion>
     <PatchVersion version="6.2.4">
-      - **Incorrect error logs:** removed the unused internal 'clear workflow' background process that caused misleading error messages in the logs.
+      - **Error logs:** removed the unused internal 'clear workflow' background process that caused misleading error messages in the logs.
     </PatchVersion>
     <PatchVersion version="6.2.5">
-      - **Persist flow filter:** the Dashboard now remembers the flow filters across different pages.
-      - **Integer deployment parameter parsing:** fixed setting integer values for deployment parameters.
+      - **Persist flow filter:** the Dashboard remembers the flow filters across different pages.
+      - **Integer deployment parameter parsing:** setting integer values for deployment parameters.
     </PatchVersion>
     <PatchVersion version="6.2.6">
-      - **Create tables on install:** the required `invictusmessagecontentview` and `messagestatuscache` Azure Storage tables now come with fresh installations.
+      - **Create Azure Tables on install:** the required `invictusmessagecontentview` and `messagestatuscache` Azure Storage tables come with fresh installations.
     </PatchVersion>
-  </Fixes>
+  </Patches>
 </ReleaseVersion>
 
 <ReleaseVersion version="6.1" date="January 2026">

@@ -2,7 +2,7 @@ import React, { ReactNode, useState, useEffect, useRef } from 'react';
 import './styles.css';
 import Admonition from '@theme/Admonition';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faStar, faGear, faBug, faChevronDown } from '@fortawesome/free-solid-svg-icons';
+import { faStar, faGear, faBug, faChevronDown, faWrench } from '@fortawesome/free-solid-svg-icons';
 import { useLocation, useHistory } from '@docusaurus/router';
 
 type SectionProps = { children: ReactNode };
@@ -482,6 +482,10 @@ export function TechChanges({ children }: SectionProps) {
 
 export function Fixes({ children }: SectionProps) {
   return <Admonition type="warning" className="rn-admonition-fix" icon={<FontAwesomeIcon icon={faBug} />} title="Fixes">{children}</Admonition>;
+}
+
+export function Patches({ children }: SectionProps) {
+  return <Admonition type="note" className="rn-admonition-patch" icon={<FontAwesomeIcon icon={faWrench} />} title="Patches">{children}</Admonition>;
 }
 
 // ── Patch subtitle ───────────────────────────────────────────────
