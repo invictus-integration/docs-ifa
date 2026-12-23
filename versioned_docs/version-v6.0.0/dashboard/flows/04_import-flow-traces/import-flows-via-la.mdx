@@ -194,7 +194,7 @@ When a user sets a message to 'ignore', the row indicates this with an <FontAwes
 </TabItem>
 <TabItem value="custom" label="Custom">
 
-You can resume/resubmit flows via a custom interaction HTTP endpoint instead of the default Azure management URL. This resumes/resubmits the Azure Logic App workflow mapped to the flow (via **DSAV** and **Workflow name** properties).
+You can resume/resubmit flows via an custom interaction HTTP endpoint instead of the default Azure management URL. This resumes/resubmits the Azure Logic App workflow mapped to the flow (via **DSAV** and **Workflow name** properties).
 
 **Configure flow for custom resume/resubmit**
 
@@ -208,7 +208,7 @@ You may need to use custom HTTP headers when making the custom resubmit/resume r
 * Open the flow operations of the message you want to resubmit.
 * Select the <Button icon={faArrowRotateLeft} label="Resubmit" /> or <Button icon={faCirclePlay} label="Resume" /> item in the list to trigger the custom resubmit/resume URL.
 
-The Dashboard sends a HTTP `POST` request to the <TextInput label="Custom resubmit URL" /> or <TextInput label="Custom resume URL" /> you configured, with a body containing information about the workflow run.
+The Dashboard sends an HTTP `POST` request to the <TextInput label="Custom resubmit URL" /> or <TextInput label="Custom resume URL" /> you configured, with a body containing information about the workflow run.
 
 <details>
 <summary>**Full JSON request body example**</summary>
