@@ -19,6 +19,7 @@ import GroupCleanupScriptContent from './_groups-cleanup-script-content.mdx';
 
   <Fixes>
     * [**PubSub**](../framework/pubsubV2.mdx) receives deferred messages one at a time instead of in batches. This change in behavior circumvents potential issues where a single missing message in the batch blocks the processing of other messages.
+    * [**XSD Validator**](../framework/xsd-validator.mdx): installation creates the Azure Blob container for the XSD Validator component.
   </Fixes>
 </ReleaseVersion>
 
